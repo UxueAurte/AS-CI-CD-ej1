@@ -1,0 +1,17 @@
+name: Ejecutar tests
+
+on: push
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v7
+
+      - name: Instalar pytests
+        run: pip install pytest
+
+      - name: Ejecutar tests
+        run: pytest test.py
